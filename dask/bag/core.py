@@ -202,7 +202,7 @@ class Item(Base):
     __int__ = __float__ = __complex__ = __bool__ = Base.compute
 
 
-class Bag(Base):
+class Bag():
     """ Parallel collection of Python objects
 
     Examples
