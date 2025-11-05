@@ -93,8 +93,6 @@ def compute(*args, **kwargs):
         return args
     groups = groupby(attrgetter('_optimize'), variables)
 
-    get = kwargs.pop('get', None) or _globals['get']
-
     if not get:
         get = variables[0]._default_get
         if not all(a._default_get == get for a in variables):
@@ -102,12 +100,7 @@ def compute(*args, **kwargs):
                              "differing default schedulers. Please specify a "
                              "scheduler `get` function using either "
                              "the `get` kwarg or globally with `set_options`.")
-
-    dsk = merge([opt(merge([v.dask for v in val]),
-                     [v._keys() for v in val], **kwargs)
-                for opt, val in groups.items()])
     keys = [var._keys() for var in variables]
-    results = get(dsk, keys, **kwargs)
 
     results_iter = iter(results)
     return tuple(a if not isinstance(a, Base)
